@@ -15,26 +15,11 @@ import {
   Phone, Globe, CheckCircle2, Star, Send, 
   HelpCircle, MessageSquare, ClipboardCheck, ArrowRight, MapPin,
   MessageCircle, Menu, X, Calculator, Plus, Minus, Car, Award,
-  QrCode, Calendar, ClipboardList, ArrowUp, Search, SlidersHorizontal, Filter,
-  Hospital, Droplets, Bus
+  QrCode, Calendar, ClipboardList, ArrowUp, Search, SlidersHorizontal, Filter
 } from 'lucide-react';
 
 interface UserAppProps {
   onOpenAdmin: () => void;
-}
-
-const heroRoomImage = new URL('../../assets/hero-room-illustration.jpg', import.meta.url).href;
-
-// Keep the original responsive text box so only the visible font size changes.
-function HeroText({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  return (
-    <span className="relative block">
-      <span aria-hidden="true" className="invisible">{children}</span>
-      <span className={`absolute inset-0 ${className}`} style={{ fontSize: 'calc(1em - 3px)', lineHeight: '1lh' }}>
-        {children}
-      </span>
-    </span>
-  );
 }
 
 export default function UserApp({ onOpenAdmin }: UserAppProps) {
@@ -366,81 +351,54 @@ export default function UserApp({ onOpenAdmin }: UserAppProps) {
         <div className="absolute bottom-10 left-10 w-[300px] h-[300px] bg-emerald-400/5 rounded-full blur-2xl pointer-events-none" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_80%,transparent_100%)] opacity-40 pointer-events-none" />
 
-        {/* Full-width hero; the room image is illustrative until a property photo is supplied. */}
-        <div role="region" aria-labelledby="hero-heading" className="relative isolate mb-12 w-full overflow-hidden bg-[#06234A] text-white">
-          <img
-            src={heroRoomImage}
-            alt=""
-            fetchPriority="high"
-            width="1672"
-            height="941"
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center] lg:object-[right_55%]"
+        {/* Premium full-width background image banner touching the navbar with 0 gap */}
+        <div className="relative w-full h-[380px] sm:h-[450px] overflow-hidden bg-slate-950 mb-12 border-b border-slate-200">
+          <div 
+            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105"
+            style={{ backgroundImage: `url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80')` }}
           />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(6,35,74,0.97)_0%,rgba(6,35,74,0.94)_44%,rgba(6,35,74,0.78)_100%)] lg:bg-[linear-gradient(90deg,#06234A_0%,rgba(6,35,74,0.97)_27%,rgba(6,35,74,0.9)_38%,rgba(6,35,74,0.72)_46%,rgba(6,35,74,0.2)_60%,transparent_75%)]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-slate-900/20" />
           
-          <div className="relative mx-auto flex max-w-[1800px] flex-col justify-center px-5 py-8 text-left sm:px-8 lg:min-h-[490px] lg:px-[5.35%] lg:py-3">
-            <div className="w-full min-w-0 max-w-[850px]">
-              <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full bg-[#0755F5] px-4 py-2 font-mono text-xs font-semibold uppercase leading-relaxed sm:gap-2.5 lg:mb-3 lg:text-[clamp(0.75rem,1.1vw,1rem)]">
-                <MapPin aria-hidden="true" className="h-5 w-5 shrink-0 lg:h-[1.5em] lg:w-[1.5em]" />
-                <span><HeroText>350M FLAT WALK TO CMC JUBILEE GATE BUS STOP</HeroText></span>
-              </div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full relative z-10 flex flex-col justify-end items-center pb-8 sm:pb-12 text-center">
+            {/* Floating Distance Badge inside the banner */}
+            <div className="inline-flex items-center gap-2 bg-blue-600 text-white px-3.5 py-1.5 rounded-full text-[10px] font-black font-mono tracking-wider uppercase w-fit mb-4 shadow-md border border-blue-400/20">
+              <MapPin className="w-3.5 h-3.5 animate-pulse" />
+              350m Flat Walk to CMC Jubilee Gate Bus Stop
+            </div>
 
-              <h2 id="hero-heading" className="text-[clamp(2rem,9vw,2.75rem)] font-extrabold tracking-tight text-white leading-[1.08] sm:text-5xl lg:text-[clamp(2.875rem,4.45vw,4.5rem)]">
-                <span className="block"><HeroText>Get rooms at</HeroText></span>
-                <span className="block w-fit max-w-full text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] via-[#22D3EE] to-[#2DD4BF]">
-                  <HeroText className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] via-[#22D3EE] to-[#2DD4BF]">Most affordable price.</HeroText>
+            {/* Banner Content */}
+            <div className="space-y-4 max-w-2xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl md:text-4.5xl lg:text-5xl font-black font-sans tracking-tight text-white leading-tight drop-shadow-md">
+                Get rooms at <br className="hidden sm:inline"/>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-teal-300 font-extrabold">
+                  Most affordable price.
                 </span>
               </h2>
               
-              <p className="mt-4 max-w-[650px] text-base leading-relaxed text-slate-100 sm:text-lg lg:mt-3 lg:w-[45vw] lg:text-[clamp(1rem,1.38vw,1.375rem)] lg:leading-[1.4]">
-                <HeroText>Seenu Guest House delivers spotless, noise-insulated lodging accommodations optimized specifically for patients & relatives visiting Christian Medical College (CMC) Vellore. Relax with pristine home-style cooking access, 24/7 pure RO water, bilingual translation, and seamless railway transit.</HeroText>
+              <p className="text-slate-200 text-xs sm:text-sm md:text-base leading-relaxed font-light drop-shadow-sm max-w-xl mx-auto">
+                Seenu Guest House delivers spotless, noise-insulated lodging accommodations optimized specifically for patients & relatives visiting Christian Medical College (CMC) Vellore. Relax with pristine home-style cooking access, 24/7 pure RO water, bilingual translation, and seamless railway transit.
               </p>
 
-              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 lg:mt-4">
+              <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <button 
                   onClick={() => scrollToSection('rooms-section')}
-                  className="flex min-h-14 cursor-pointer items-center justify-center gap-3 rounded-2xl bg-[#0755F5] px-8 py-3.5 text-lg font-bold text-white shadow-lg shadow-blue-950/20 transition-colors duration-200 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 lg:min-h-[clamp(3.375rem,4.5vw,4.25rem)] lg:text-[clamp(1.125rem,1.5vw,1.5rem)]"
+                  className="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold px-6 py-3.5 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 shadow-lg shadow-blue-500/25 border border-blue-400/25 hover:scale-[1.02] active:scale-[0.98] duration-200"
                 >
-                  <HeroText>Book Now</HeroText>
-                  <ArrowRight aria-hidden="true" className="h-[1.2em] w-[1.2em] shrink-0" />
+                  Book Now
+                  <ChevronRight className="w-4 h-4" />
                 </button>
                 <a 
                   href="https://wa.me/919500292806?text=Hello%20Seenu%20Guest%20House%2C%20I%20would%20like%20to%20inquire%20about%20booking%20a%20peaceful%20room%20near%20CMC%20Vellore.%20Please%20let%20me%20know%20the%20availability%20and%20pricing%20details.%20Thank%20you!" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-2xl border border-white/90 bg-[#06234A]/35 px-5 py-3.5 text-base font-bold text-white transition-colors duration-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 sm:px-6 sm:text-lg lg:min-h-[clamp(3.375rem,4.5vw,4.25rem)] lg:text-[clamp(1.125rem,1.5vw,1.5rem)]"
+                  className="bg-slate-900/80 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-xl transition cursor-pointer flex items-center justify-center gap-2 shadow-md border border-slate-800 backdrop-blur-xs"
                 >
-                  <span aria-hidden="true" className="relative h-7 w-7 shrink-0 text-[#25D366]">
-                    <MessageCircle className="h-7 w-7" />
-                    <Phone className="absolute left-2 top-2 h-3 w-3" />
-                  </span>
-                  <HeroText>Contact Desk WhatsApp</HeroText>
+                  <MessageCircle className="w-4 h-4 text-emerald-400" />
+                  Contact Desk WhatsApp
                 </a>
               </div>
-
-              <ul aria-label="Guest facilities" className="mt-9 grid max-w-[600px] grid-cols-2 gap-y-6 sm:mt-11 sm:grid-cols-4 lg:mt-6 lg:w-[41vw]">
-                {[
-                  { icon: Hospital, label: 'Near CMC', lines: ['Near CMC'] },
-                  { icon: Utensils, label: 'Kitchen Access', lines: ['Kitchen', 'Access'] },
-                  { icon: Droplets, label: 'RO Drinking Water', lines: ['RO', 'Drinking Water'] },
-                  { icon: Bus, label: 'Travel Assistance', lines: ['Travel', 'Assistance'] },
-                ].map(({ icon: Icon, label, lines }, index) => (
-                  <li key={label} className={`flex min-w-0 flex-col items-center gap-2 px-1 text-center ${index % 2 === 1 ? 'border-l border-white/30' : ''} ${index === 2 ? 'sm:border-l sm:border-white/30' : ''}`}>
-                    <Icon aria-hidden="true" strokeWidth={1.6} className="h-9 w-9 text-cyan-300 drop-shadow-[1px_1px_0_rgba(255,255,255,0.65)] lg:h-[clamp(2.25rem,3vw,3rem)] lg:w-[clamp(2.25rem,3vw,3rem)]" />
-                    <span className="max-w-[130px] text-base font-bold leading-tight lg:text-[clamp(0.875rem,1.3vw,1.25rem)]">
-                      {lines.map((line, lineIndex) => (
-                        <React.Fragment key={line}>
-                          {lineIndex > 0 && ' '}
-                          <span className="block"><HeroText>{line}</HeroText></span>
-                        </React.Fragment>
-                      ))}
-                    </span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
-          <p className="absolute bottom-2 right-4 rounded bg-[#06234A]/80 px-2 py-1 text-xs text-slate-200 sm:right-6 lg:right-8"><HeroText>Illustrative room image</HeroText></p>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
